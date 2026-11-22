@@ -401,10 +401,10 @@
 
 <script>
   // ── CONFIGURAÇÃO (preencher antes de publicar) ──────────────────────────
-  // ENDPOINT: URL /exec do Apps Script da planilha "Inscrições — Nice Entertainment" (ver apps-script-inscricoes.gs).
+  // ENDPOINT: rota de inscrições da Mesa Nice (o sistema só aceita envio vindo de https://niceenter.com.br).
   // WHATSAPP: número que recebe a inscrição se não houver ENDPOINT (só dígitos, com 55 e DDD).
   // EMAIL e INSTAGRAM: aparecem no rodapé.
-  const CONFIG = { ENDPOINT: "", WHATSAPP: "", EMAIL: "", INSTAGRAM: "" };
+  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "" };
   // ────────────────────────────────────────────────────────────────────────
 
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -430,12 +430,28 @@
     dados.enviado_em = new Date().toISOString();
 
     if (CONFIG.ENDPOINT) {
+      const botao = form.querySelector("button");
+      if (botao) botao.disabled = true;
       try {
-        await fetch(CONFIG.ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(dados) });
-        form.reset();
-        mostra("ok", "Inscrição recebida. Vamos ouvir sua música e responder pelo WhatsApp.");
+        // Corpo em texto simples (JSON): não dispara pré-consulta e o sistema lê do mesmo jeito.
+        const resp = await fetch(CONFIG.ENDPOINT, { method: "POST", body: JSON.stringify(dados) });
+        const r = await resp.json().catch(() => ({}));
+        if (resp.ok && r.ok) {
+          form.reset();
+          mostra("ok", "Inscrição recebida. Vamos ouvir sua música e responder pelo WhatsApp.");
+        } else if (resp.status === 422 && r.erros) {
+          const [campo, msg] = Object.entries(r.erros)[0];
+          mostra("erro", msg);
+          form.elements[campo]?.focus();
+        } else if (resp.status === 429) {
+          mostra("erro", "Muitas tentativas seguidas. Tente de novo em 1 hora.");
+        } else {
+          mostra("erro", r.erro || "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+        }
       } catch {
         mostra("erro", "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+      } finally {
+        if (botao) botao.disabled = false;
       }
       return;
     }
