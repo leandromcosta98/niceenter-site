@@ -192,6 +192,16 @@
   section.escura .intro, section.escura .cartao p { color: #CFC8BF; }
   section.escura .cartao { background: #1B1B1B; border-color: rgba(253, 249, 248, .12); }
   section.escura .nota-forte { color: #FDF9F8; }
+
+  /* sala de audição */
+  .titulo-com-selo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pilula { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(234, 163, 12, .55); color: var(--ouro); background: rgba(234, 163, 12, .1); letter-spacing: .04em; }
+  .modos { margin-top: 16px; }
+  .modo { padding: 22px 24px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--preto); }
+  .modo h3 { margin: 0 0 4px; font-size: 19px; }
+  .modo p { margin: 0; color: var(--creme-2); font-size: 16px; }
+  .sala-acoes { margin-top: 28px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -205,6 +215,7 @@
       <a href="#marcas">O que fazemos</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#certificado">Certificado</a>
+      <a href="#sala">Sala de Audição</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
     <a class="btn btn-ouro btn-pequeno" href="#inscricao">Inscrever música</a>
@@ -305,6 +316,55 @@
     </div>
   </section>
 
+  <section id="sala">
+    <div class="wrap">
+      <p class="kicker">Sala de Audição</p>
+      <div class="titulo-com-selo">
+        <h2 style="margin:0">Compositor encontra intérprete.</h2>
+        <span class="pilula" id="sala-situacao">Abre em breve</span>
+      </div>
+      <p class="intro" style="margin-top:16px">Uma sala online e fechada onde compositores parceiros da Nice mostram músicas inéditas e os artistas da Nice escolhem o próximo lançamento. A Nice ouve tudo antes, apresenta e cuida da negociação.</p>
+
+      <div class="grade grade-2">
+        <article class="cartao">
+          <div class="icone" aria-hidden="true">✎</div>
+          <span class="tag">Para quem compõe</span>
+          <h3>Sua música chegando a quem vai gravar</h3>
+          <ul>
+            <li>Você sobe as suas guias e define o preço de cada uma</li>
+            <li>A Nice faz a curadoria e leva para os artistas da casa</li>
+            <li>Você acompanha quantas vezes cada guia foi ouvida e pedida</li>
+            <li>Enviar não transfere nenhum direito: só o contrato assinado</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <div class="icone" aria-hidden="true">♪</div>
+          <span class="tag">Para quem canta</span>
+          <h3>Repertório inédito, escolhido por você</h3>
+          <ul>
+            <li>Ouça as guias por compositor, quando quiser</li>
+            <li>Gostou? Peça a música em um clique</li>
+            <li>A Nice negocia com o compositor e prepara o contrato</li>
+            <li>Aberta para os artistas aprovados pela Nice</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grade grade-2 modos">
+        <div class="modo"><h3>Exclusividade</h3><p>Só você grava a música. Fechado o negócio, ela sai da sala.</p></div>
+        <div class="modo"><h3>Liberação</h3><p>Você grava, e outros artistas também podem gravar. Custa menos.</p></div>
+      </div>
+
+      <p class="nota-forte"><strong>A guia não sai da sala.</strong> Dá para ouvir, não para baixar. A música toca com a marca da Nice e cada escuta fica registrada, com nome e data.</p>
+
+      <div class="acoes sala-acoes">
+        <a class="btn btn-ouro" id="sala-compositor" href="mailto:adm@niceenter.com.br?subject=Compositor%20parceiro%20%E2%80%94%20Sala%20de%20Audi%C3%A7%C3%A3o">Quero ser compositor parceiro</a>
+        <a class="btn btn-linha" id="sala-entrar" href="https://app.niceenter.com.br/login" hidden>Já tenho acesso: entrar na sala</a>
+        <a class="btn btn-linha" id="sala-inscricao" href="#inscricao">Sou artista: inscrever minha música</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap destaque">
       <div>
@@ -379,6 +439,8 @@
         <details><summary>Quanto tempo a música leva para sair?</summary><p>O ideal é planejar o lançamento com 3 a 4 semanas de antecedência. É esse prazo que permite pedir playlist editorial nas plataformas.</p></details>
         <details><summary>Vocês aceitam regravação?</summary><p>Sim, com a autorização da editora ou do autor da música. A gente ajuda a pedir.</p></details>
         <details><summary>Já estou em outra distribuidora. Posso vir?</summary><p>Pode. Seus próximos lançamentos podem sair pela Nice, e dá para trazer o catálogo antigo mantendo os códigos das músicas.</p></details>
+        <details><summary>Sou compositor. Como mostro minhas músicas?</summary><p>Pela Sala de Audição. Mande um e-mail para adm@niceenter.com.br contando quem você é e o que compõe. Se for parceria, a Nice libera o seu acesso e você sobe as guias com o preço que quiser.</p></details>
+        <details><summary>Como entro na Sala de Audição para escolher músicas?</summary><p>A sala é para artistas aprovados pela Nice. Inscreva sua música aqui no site; aprovado, a gente libera o seu acesso e manda o convite pelo WhatsApp.</p></details>
         <details><summary>Não sou de Goiás. Posso me inscrever?</summary><p>Pode. A Nice nasceu em Goiânia, mas avalia artistas de todo o Brasil.</p></details>
       </div>
     </div>
@@ -404,7 +466,8 @@
   // ENDPOINT: rota de inscrições da Mesa Nice (o sistema só aceita envio vindo de https://niceenter.com.br).
   // WHATSAPP: número que recebe a inscrição se não houver ENDPOINT (só dígitos, com 55 e DDD).
   // EMAIL e INSTAGRAM: aparecem no rodapé.
-  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "" };
+  // SALA_ABERTA: true quando a Sala de Audição estiver no ar (mostra "entrar na sala" e tira o "Abre em breve").
+  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "", SALA_ABERTA: false };
   // ────────────────────────────────────────────────────────────────────────
 
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -412,6 +475,11 @@
   if (CONFIG.EMAIL) rod.push(`<a href="mailto:${CONFIG.EMAIL}">${CONFIG.EMAIL}</a>`);
   if (CONFIG.INSTAGRAM) rod.push(`<a href="https://instagram.com/${CONFIG.INSTAGRAM.replace("@", "")}" rel="noopener">${CONFIG.INSTAGRAM}</a>`);
   document.getElementById("contato-rodape").innerHTML = rod.join(" · ");
+
+  if (CONFIG.SALA_ABERTA) {
+    document.getElementById("sala-situacao").hidden = true;
+    document.getElementById("sala-entrar").hidden = false;
+  }
 
   const form = document.getElementById("form-inscricao");
   const aviso = document.getElementById("aviso");
