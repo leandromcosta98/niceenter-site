@@ -54,10 +54,13 @@
   .topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
   .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--creme); }
   
-  nav.menu { display: none; gap: 28px; }
-  nav.menu a { color: var(--creme-2); text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav.menu { display: none; gap: 22px; }
+  nav.menu a { color: var(--creme-2); text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; }
   nav.menu a:hover { color: var(--creme); }
-  @media (min-width: 860px) { nav.menu { display: flex; } }
+  .topo .btn { white-space: nowrap; flex: none; }
+  .marca { flex: none; }
+  .topo .marca img { width: min(240px, 46vw); }
+  @media (min-width: 1100px) { nav.menu { display: flex; } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -202,6 +205,14 @@
   .modo p { margin: 0; color: var(--creme-2); font-size: 16px; }
   .sala-acoes { margin-top: 28px; }
   [hidden] { display: none !important; }
+
+  /* nice lab (seção escura) */
+  section.escura .passo { background: #1B1B1B; border-color: rgba(253, 249, 248, .12); }
+  section.escura .passo p { color: #CFC8BF; }
+  section.escura .btn-linha { color: #FDF9F8; border-color: rgba(253, 249, 248, .3); }
+  section.escura .btn-linha:hover { border-color: #FDF9F8; }
+  .lab-entrega { margin-top: 16px; }
+  .lab-entrega .cartao h3 { font-size: 19px; }
 </style>
 </head>
 <body>
@@ -216,6 +227,7 @@
       <a href="#como-funciona">Como funciona</a>
       <a href="#certificado">Certificado</a>
       <a href="#sala">Sala de Audição</a>
+      <a href="#lab">Nice Lab</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
     <a class="btn btn-ouro btn-pequeno" href="#inscricao">Inscrever música</a>
@@ -273,16 +285,16 @@
           </ul>
         </article>
         <article class="cartao">
-          <span class="breve">Em breve</span>
           <div class="icone" aria-hidden="true">✦</div>
           <span class="tag">Nice Lab</span>
-          <h3>Estúdio com tecnologia</h3>
+          <h3>Clipes com inteligência artificial</h3>
           <p>Ferramentas novas a serviço do artista, sempre com o material e a autorização dele.</p>
           <ul>
-            <li>Clipes e conteúdo para redes</li>
+            <li>Clipe com IA a partir das suas fotos</li>
+            <li>Corte vertical para Reels, TikTok e Shorts</li>
             <li>Capas e artes do lançamento</li>
-            <li>Ideias de arranjo e de versão</li>
           </ul>
+          <p style="margin-top:14px"><a href="#lab">Como funciona o clipe com IA →</a></p>
         </article>
       </div>
     </div>
@@ -365,6 +377,34 @@
     </div>
   </section>
 
+  <section id="lab" class="escura">
+    <div class="wrap">
+      <p class="kicker">Nice Lab · Clipes com IA</p>
+      <h2>Seu clipe com IA, com o seu rosto de verdade.</h2>
+      <p class="intro">O Nice Lab faz clipes com inteligência artificial a partir do material do próprio artista: as suas fotos, a sua voz e a sua música. A IA cria o cenário, a história e o movimento. O rosto, a voz e a composição continuam sendo seus.</p>
+
+      <div class="grade grade-4 passos">
+        <div class="passo"><h3>Ideia e roteiro</h3><p>A gente ouve a música e escreve o roteiro, cena por cena, no ritmo dela.</p></div>
+        <div class="passo"><h3>Storyboard para aprovar</h3><p>Você vê cada cena em imagem antes de ela virar vídeo. Nada é animado sem o seu OK.</p></div>
+        <div class="passo"><h3>Animação</h3><p>As cenas ganham movimento. Nos trechos que você canta, a boca acompanha a sua voz.</p></div>
+        <div class="passo"><h3>Entrega</h3><p>Clipe com a letra na tela para o YouTube e corte vertical para Reels, TikTok e Shorts.</p></div>
+      </div>
+
+      <div class="grade grade-3 lab-entrega">
+        <div class="cartao"><h3>Fiel a você</h3><p>Partimos de fotos suas de frente, de perfil e de corpo inteiro. A cada rodada, conferimos o rosto com você.</p></div>
+        <div class="cartao"><h3>Cenário sem limite</h3><p>Praia, fundo do mar, palco, sertão: o lugar que a música pede, sem diária de locação.</p></div>
+        <div class="cartao"><h3>Pronto para as redes</h3><p>Formato de YouTube e formato vertical saem do mesmo clipe, com a letra legível no celular.</p></div>
+      </div>
+
+      <p class="nota-forte"><strong>Só com autorização por escrito.</strong> Sem o OK do artista e dos donos da música, não fazemos nada. Não imitamos outro artista, não usamos o rosto de quem não autorizou e não lançamos música feita só por IA.</p>
+
+      <div class="acoes sala-acoes">
+        <a class="btn btn-ouro" href="mailto:adm@niceenter.com.br?subject=Clipe%20com%20IA%20%E2%80%94%20Nice%20Lab">Quero um clipe do Nice Lab</a>
+        <a class="btn btn-linha" href="#inscricao">Inscrever minha música</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap destaque">
       <div>
@@ -441,6 +481,7 @@
         <details><summary>Já estou em outra distribuidora. Posso vir?</summary><p>Pode. Seus próximos lançamentos podem sair pela Nice, e dá para trazer o catálogo antigo mantendo os códigos das músicas.</p></details>
         <details><summary>Sou compositor. Como mostro minhas músicas?</summary><p>Pela Sala de Audição. Mande um e-mail para adm@niceenter.com.br contando quem você é e o que compõe. Se for parceria, a Nice libera o seu acesso e você sobe as guias com o preço que quiser.</p></details>
         <details><summary>Como entro na Sala de Audição para escolher músicas?</summary><p>A sala é para artistas aprovados pela Nice. Inscreva sua música aqui no site; aprovado, a gente libera o seu acesso e manda o convite pelo WhatsApp.</p></details>
+        <details><summary>O clipe com IA usa o meu rosto de verdade?</summary><p>Sim, a partir de fotos suas, e só com a sua autorização por escrito. Você aprova o storyboard antes de qualquer cena virar vídeo e confere o resultado antes de publicar.</p></details>
         <details><summary>Não sou de Goiás. Posso me inscrever?</summary><p>Pode. A Nice nasceu em Goiânia, mas avalia artistas de todo o Brasil.</p></details>
       </div>
     </div>
