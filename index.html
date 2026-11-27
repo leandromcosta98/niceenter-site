@@ -213,6 +213,11 @@
   section.escura .btn-linha { color: #FDF9F8; border-color: rgba(253, 249, 248, .3); }
   section.escura .btn-linha:hover { border-color: #FDF9F8; }
   .lab-entrega { margin-top: 16px; }
+  section.escura .form-compositor { border-top-color: rgba(253, 249, 248, .12); }
+  section.escura .form-compositor .intro, section.escura .form-compositor .cartao ul { color: #CFC8BF; }
+  section.escura label { color: #FDF9F8; }
+  section.escura label small, section.escura .check { color: #CFC8BF; }
+  section.escura input, section.escura select, section.escura textarea { background: #111; color: #FDF9F8; border-color: rgba(253, 249, 248, .2); color-scheme: dark; }
   .lab-entrega .cartao h3 { font-size: 19px; }
 </style>
 </head>
@@ -441,8 +446,57 @@
       <p class="nota-forte"><strong>Só com autorização por escrito.</strong> Sem o OK do artista e dos donos da música, não fazemos nada. Não imitamos outro artista, não usamos o rosto de quem não autorizou e não lançamos música feita só por IA.</p>
 
       <div class="acoes sala-acoes">
-        <a class="btn btn-ouro" href="mailto:adm@niceenter.com.br?subject=Clipe%20com%20IA%20%E2%80%94%20Nice%20Lab">Quero um clipe do Nice Lab</a>
+        <a class="btn btn-ouro" id="lab-pedir" href="#pedido-clipe" aria-expanded="false" aria-controls="pedido-clipe">Quero um clipe do Nice Lab</a>
         <a class="btn btn-linha" href="#inscricao">Inscrever minha música</a>
+      </div>
+
+      <div id="pedido-clipe" class="grade grade-2 form-compositor" style="gap:48px; align-items:start" hidden>
+        <div>
+          <p class="kicker">Pedido de clipe</p>
+          <h3 style="font-size:26px; margin:0 0 10px">Conte o que a sua música pede.</h3>
+          <p class="intro" style="margin-bottom:20px">A equipe do Nice Lab ouve a música e responde pelo WhatsApp com a ideia, o prazo e o valor. Pedir não compromete nada.</p>
+          <div class="cartao">
+            <h3 style="font-size:18px">Para o pedido, tenha em mãos</h3>
+            <ul>
+              <li>O link da música (YouTube, Spotify ou Google Drive)</li>
+              <li>A data de lançamento, se já tiver</li>
+              <li>A autorização de quem é dono da música, se não for você</li>
+            </ul>
+          </div>
+        </div>
+        <form id="form-clipe" class="cartao" novalidate>
+          <div class="linha-2">
+            <label>Nome artístico<input name="nome_artistico" required autocomplete="nickname"></label>
+            <label>Seu nome completo<input name="nome" required autocomplete="name"></label>
+          </div>
+          <div class="linha-2">
+            <label>WhatsApp<input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"></label>
+            <label>E-mail <small>opcional</small><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <div class="linha-2">
+            <label>Cidade e estado <small>opcional</small><input name="cidade" placeholder="Goiânia - GO"></label>
+            <label>Instagram <small>opcional</small><input name="instagram" placeholder="@seuperfil"></label>
+          </div>
+          <div class="linha-2">
+            <label>O que você precisa?
+              <select name="servico" required>
+                <option value="">Escolha</option>
+                <option value="clipe">Clipe com IA</option>
+                <option value="corte_vertical">Corte vertical (Reels, TikTok, Shorts)</option>
+                <option value="capa_arte">Capa e artes do lançamento</option>
+                <option value="nao_sei">Ainda não sei</option>
+              </select>
+            </label>
+            <label>Data de lançamento <small>opcional</small><input name="lancamento" type="date"></label>
+          </div>
+          <label>Link da música <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+          <label>Ideia para o clipe <small>opcional</small><textarea name="mensagem" placeholder="Lugar, clima, história, referência de outro clipe…"></textarea></label>
+          <label class="check"><input type="checkbox" name="direitos" required> Sou o artista (ou falo por ele) e a música tem autorização dos donos para virar clipe.</label>
+          <label class="check"><input type="checkbox" name="lgpd" required> Autorizo a Nice Entertainment a usar estes dados só para responder este pedido.</label>
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-ouro" type="submit">Enviar pedido de clipe</button>
+          <div id="aviso-clipe" class="aviso" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </section>
@@ -550,7 +604,7 @@
   // WHATSAPP: número que recebe a inscrição se não houver ENDPOINT (só dígitos, com 55 e DDD).
   // EMAIL e INSTAGRAM: aparecem no rodapé.
   // SALA_ABERTA: true quando a Sala de Audição estiver no ar (mostra "entrar na sala" e tira o "Abre em breve").
-  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", ENDPOINT_COMPOSITOR: "https://app.niceenter.com.br/api/inscricoes/compositor", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "", SALA_ABERTA: true };
+  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", ENDPOINT_COMPOSITOR: "https://app.niceenter.com.br/api/inscricoes/compositor", ENDPOINT_CLIPE: "https://app.niceenter.com.br/api/inscricoes/clipe", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "", SALA_ABERTA: true };
   // ────────────────────────────────────────────────────────────────────────
 
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -565,47 +619,63 @@
   const abrirCompositor = (rolar) => {
     blocoCompositor.hidden = false;
     botaoCompositor.setAttribute("aria-expanded", "true");
-    if (rolar) blocoCompositor.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (rolar) requestAnimationFrame(() => blocoCompositor.scrollIntoView({ behavior: rolar === "suave" ? "smooth" : "auto", block: "start" }));
   };
-  botaoCompositor.addEventListener("click", (e) => { e.preventDefault(); abrirCompositor(true); });
-  if (location.hash === "#inscricao-compositor") abrirCompositor(true);
+  botaoCompositor.addEventListener("click", (e) => { e.preventDefault(); abrirCompositor("suave"); });
+  if (location.hash === "#inscricao-compositor") window.addEventListener("load", () => abrirCompositor("direto"));
 
-  const formComp = document.getElementById("form-compositor");
-  const avisoComp = document.getElementById("aviso-compositor");
-  const mostraComp = (tipo, texto) => { avisoComp.className = "aviso " + tipo; avisoComp.textContent = texto; };
-  formComp.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!formComp.checkValidity()) {
-      const primeiro = formComp.querySelector(":invalid");
-      mostraComp("erro", "Falta preencher: " + (primeiro.closest("label")?.childNodes[0]?.textContent.trim() || "um campo obrigatório") + ".");
-      primeiro.focus();
-      return;
-    }
-    const dados = Object.fromEntries(new FormData(formComp).entries());
-    if (dados.site) { formComp.reset(); mostraComp("ok", "Inscrição recebida."); return; }
-    const botao = formComp.querySelector("button");
-    botao.disabled = true;
-    try {
-      const resp = await fetch(CONFIG.ENDPOINT_COMPOSITOR, { method: "POST", body: JSON.stringify(dados) });
-      const r = await resp.json().catch(() => ({}));
-      if (resp.ok && r.ok) {
-        formComp.reset();
-        mostraComp("ok", "Inscrição recebida. Vamos ouvir a sua composição e responder pelo WhatsApp.");
-      } else if (resp.status === 422 && r.erros) {
-        const [campo, msg] = Object.entries(r.erros)[0];
-        mostraComp("erro", msg);
-        formComp.elements[campo]?.focus();
-      } else if (resp.status === 429) {
-        mostraComp("erro", "Muitas tentativas seguidas. Tente de novo em 1 hora.");
-      } else {
-        mostraComp("erro", r.erro || "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+  // Formulários que vão para a Mesa Nice (CRM): compositor e pedido de clipe.
+  function ligarFormulario(idForm, idAviso, endpoint, textoOk) {
+    const f = document.getElementById(idForm);
+    const av = document.getElementById(idAviso);
+    const mostra = (tipo, texto) => { av.className = "aviso " + tipo; av.textContent = texto; };
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!f.checkValidity()) {
+        const primeiro = f.querySelector(":invalid");
+        mostra("erro", "Falta preencher: " + (primeiro.closest("label")?.childNodes[0]?.textContent.trim() || "um campo obrigatório") + ".");
+        primeiro.focus();
+        return;
       }
-    } catch {
-      mostraComp("erro", "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
-    } finally {
-      botao.disabled = false;
-    }
-  });
+      const dados = Object.fromEntries(new FormData(f).entries());
+      if (dados.site) { f.reset(); mostra("ok", "Recebido."); return; }
+      const botao = f.querySelector("button");
+      botao.disabled = true;
+      try {
+        const resp = await fetch(endpoint, { method: "POST", body: JSON.stringify(dados) });
+        const r = await resp.json().catch(() => ({}));
+        if (resp.ok && r.ok) {
+          f.reset();
+          mostra("ok", textoOk);
+        } else if (resp.status === 422 && r.erros) {
+          const [campo, msg] = Object.entries(r.erros)[0];
+          mostra("erro", msg);
+          f.elements[campo]?.focus();
+        } else if (resp.status === 429) {
+          mostra("erro", "Muitas tentativas seguidas. Tente de novo em 1 hora.");
+        } else {
+          mostra("erro", r.erro || "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+        }
+      } catch {
+        mostra("erro", "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+      } finally {
+        botao.disabled = false;
+      }
+    });
+  }
+  ligarFormulario("form-compositor", "aviso-compositor", CONFIG.ENDPOINT_COMPOSITOR, "Inscrição recebida. Vamos ouvir a sua composição e responder pelo WhatsApp.");
+  ligarFormulario("form-clipe", "aviso-clipe", CONFIG.ENDPOINT_CLIPE, "Pedido recebido. A equipe do Nice Lab vai ouvir a música e responder pelo WhatsApp.");
+
+  // Pedido de clipe: abre o formulário na própria seção.
+  const botaoLab = document.getElementById("lab-pedir");
+  const blocoLab = document.getElementById("pedido-clipe");
+  const abrirLab = (rolar) => {
+    blocoLab.hidden = false;
+    botaoLab.setAttribute("aria-expanded", "true");
+    if (rolar) requestAnimationFrame(() => blocoLab.scrollIntoView({ behavior: rolar === "suave" ? "smooth" : "auto", block: "start" }));
+  };
+  botaoLab.addEventListener("click", (e) => { e.preventDefault(); abrirLab("suave"); });
+  if (location.hash === "#pedido-clipe") window.addEventListener("load", () => abrirLab("direto"));
 
   if (CONFIG.SALA_ABERTA) {
     document.getElementById("sala-situacao").hidden = true;
