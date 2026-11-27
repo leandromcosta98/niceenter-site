@@ -204,6 +204,7 @@
   .modo h3 { margin: 0 0 4px; font-size: 19px; }
   .modo p { margin: 0; color: var(--creme-2); font-size: 16px; }
   .sala-acoes { margin-top: 28px; }
+  .form-compositor { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--linha); }
   [hidden] { display: none !important; }
 
   /* nice lab (seção escura) */
@@ -370,9 +371,50 @@
       <p class="nota-forte"><strong>A guia não sai da sala.</strong> Dá para ouvir, não para baixar. A música toca com a marca da Nice e cada escuta fica registrada, com nome e data.</p>
 
       <div class="acoes sala-acoes">
-        <a class="btn btn-ouro" id="sala-compositor" href="mailto:adm@niceenter.com.br?subject=Compositor%20parceiro%20%E2%80%94%20Sala%20de%20Audi%C3%A7%C3%A3o">Quero ser compositor parceiro</a>
+        <a class="btn btn-ouro" id="sala-compositor" href="#inscricao-compositor" aria-expanded="false" aria-controls="inscricao-compositor">Quero ser compositor parceiro</a>
         <a class="btn btn-linha" id="sala-entrar" href="https://app.niceenter.com.br/login" hidden>Já tenho acesso: entrar na sala</a>
         <a class="btn btn-linha" id="sala-inscricao" href="#inscricao">Sou artista: inscrever minha música</a>
+      </div>
+
+      <div id="inscricao-compositor" class="grade grade-2 form-compositor" style="gap:48px; align-items:start" hidden>
+        <div>
+          <p class="kicker">Inscrição de compositor</p>
+          <h3 style="font-size:26px; margin:0 0 10px">Mostre o que você compõe.</h3>
+          <p class="intro" style="margin-bottom:20px">A equipe da Nice ouve a sua composição e responde pelo WhatsApp. Aprovado, você recebe o acesso à sala no e-mail que informar aqui.</p>
+          <div class="cartao">
+            <h3 style="font-size:18px">Para a inscrição, tenha em mãos</h3>
+            <ul>
+              <li>O link de uma composição sua (YouTube, Spotify ou Google Drive)</li>
+              <li>O e-mail que vai usar para entrar na sala</li>
+              <li>Sua associação de direito autoral, se tiver</li>
+            </ul>
+          </div>
+        </div>
+        <form id="form-compositor" class="cartao" novalidate>
+          <div class="linha-2">
+            <label>Nome artístico <small>como você assina as músicas</small><input name="nome_artistico" required autocomplete="nickname"></label>
+            <label>Seu nome completo<input name="nome" required autocomplete="name"></label>
+          </div>
+          <div class="linha-2">
+            <label>E-mail <small>é por ele que você entra na sala</small><input name="email" type="email" required autocomplete="email"></label>
+            <label>WhatsApp<input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"></label>
+          </div>
+          <div class="linha-2">
+            <label>Cidade e estado<input name="cidade" required placeholder="Goiânia - GO"></label>
+            <label>Instagram <small>opcional</small><input name="instagram" placeholder="@seuperfil"></label>
+          </div>
+          <label>Associação de direito autoral <small>opcional</small>
+            <select name="associacao">
+              <option value="">Não sei ou não tenho</option><option>UBC</option><option>ABRAMUS</option><option>AMAR</option><option>SOCINPRO</option><option>SBACEM</option><option>ASSIM</option><option>Outra</option>
+            </select>
+          </label>
+          <label>Link de uma composição sua <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+          <label>Conte sobre você <small>opcional</small><textarea name="mensagem" placeholder="Gêneros que compõe, quem já gravou suas músicas, quantas guias tem prontas…"></textarea></label>
+          <label class="check"><input type="checkbox" name="lgpd" required> Autorizo a Nice Entertainment a usar estes dados só para avaliar a minha inscrição de compositor e falar comigo sobre ela.</label>
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-ouro" type="submit">Enviar inscrição de compositor</button>
+          <div id="aviso-compositor" class="aviso" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </section>
@@ -479,7 +521,7 @@
         <details><summary>Quanto tempo a música leva para sair?</summary><p>O ideal é planejar o lançamento com 3 a 4 semanas de antecedência. É esse prazo que permite pedir playlist editorial nas plataformas.</p></details>
         <details><summary>Vocês aceitam regravação?</summary><p>Sim, com a autorização da editora ou do autor da música. A gente ajuda a pedir.</p></details>
         <details><summary>Já estou em outra distribuidora. Posso vir?</summary><p>Pode. Seus próximos lançamentos podem sair pela Nice, e dá para trazer o catálogo antigo mantendo os códigos das músicas.</p></details>
-        <details><summary>Sou compositor. Como mostro minhas músicas?</summary><p>Pela Sala de Audição. Mande um e-mail para adm@niceenter.com.br contando quem você é e o que compõe. Se for parceria, a Nice libera o seu acesso e você sobe as guias com o preço que quiser.</p></details>
+        <details><summary>Sou compositor. Como mostro minhas músicas?</summary><p>Pela Sala de Audição. Toque em "Quero ser compositor parceiro" e preencha a inscrição com o link de uma composição sua. Aprovado, a Nice libera o seu acesso e você sobe as guias com o preço que quiser.</p></details>
         <details><summary>Como entro na Sala de Audição para escolher músicas?</summary><p>A sala é para artistas aprovados pela Nice. Inscreva sua música aqui no site; aprovado, a gente libera o seu acesso e manda o convite pelo WhatsApp.</p></details>
         <details><summary>O clipe com IA usa o meu rosto de verdade?</summary><p>Sim, a partir de fotos suas, e só com a sua autorização por escrito. Você aprova o storyboard antes de qualquer cena virar vídeo e confere o resultado antes de publicar.</p></details>
         <details><summary>Não sou de Goiás. Posso me inscrever?</summary><p>Pode. A Nice nasceu em Goiânia, mas avalia artistas de todo o Brasil.</p></details>
@@ -508,7 +550,7 @@
   // WHATSAPP: número que recebe a inscrição se não houver ENDPOINT (só dígitos, com 55 e DDD).
   // EMAIL e INSTAGRAM: aparecem no rodapé.
   // SALA_ABERTA: true quando a Sala de Audição estiver no ar (mostra "entrar na sala" e tira o "Abre em breve").
-  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "", SALA_ABERTA: true };
+  const CONFIG = { ENDPOINT: "https://app.niceenter.com.br/api/inscricoes", ENDPOINT_COMPOSITOR: "https://app.niceenter.com.br/api/inscricoes/compositor", WHATSAPP: "", EMAIL: "adm@niceenter.com.br", INSTAGRAM: "", SALA_ABERTA: true };
   // ────────────────────────────────────────────────────────────────────────
 
   document.getElementById("ano").textContent = new Date().getFullYear();
@@ -516,6 +558,54 @@
   if (CONFIG.EMAIL) rod.push(`<a href="mailto:${CONFIG.EMAIL}">${CONFIG.EMAIL}</a>`);
   if (CONFIG.INSTAGRAM) rod.push(`<a href="https://instagram.com/${CONFIG.INSTAGRAM.replace("@", "")}" rel="noopener">${CONFIG.INSTAGRAM}</a>`);
   document.getElementById("contato-rodape").innerHTML = rod.join(" · ");
+
+  // Inscrição de compositor: abre o formulário na própria seção e envia para a Mesa Nice (CRM), não para e-mail.
+  const botaoCompositor = document.getElementById("sala-compositor");
+  const blocoCompositor = document.getElementById("inscricao-compositor");
+  const abrirCompositor = (rolar) => {
+    blocoCompositor.hidden = false;
+    botaoCompositor.setAttribute("aria-expanded", "true");
+    if (rolar) blocoCompositor.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  botaoCompositor.addEventListener("click", (e) => { e.preventDefault(); abrirCompositor(true); });
+  if (location.hash === "#inscricao-compositor") abrirCompositor(true);
+
+  const formComp = document.getElementById("form-compositor");
+  const avisoComp = document.getElementById("aviso-compositor");
+  const mostraComp = (tipo, texto) => { avisoComp.className = "aviso " + tipo; avisoComp.textContent = texto; };
+  formComp.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!formComp.checkValidity()) {
+      const primeiro = formComp.querySelector(":invalid");
+      mostraComp("erro", "Falta preencher: " + (primeiro.closest("label")?.childNodes[0]?.textContent.trim() || "um campo obrigatório") + ".");
+      primeiro.focus();
+      return;
+    }
+    const dados = Object.fromEntries(new FormData(formComp).entries());
+    if (dados.site) { formComp.reset(); mostraComp("ok", "Inscrição recebida."); return; }
+    const botao = formComp.querySelector("button");
+    botao.disabled = true;
+    try {
+      const resp = await fetch(CONFIG.ENDPOINT_COMPOSITOR, { method: "POST", body: JSON.stringify(dados) });
+      const r = await resp.json().catch(() => ({}));
+      if (resp.ok && r.ok) {
+        formComp.reset();
+        mostraComp("ok", "Inscrição recebida. Vamos ouvir a sua composição e responder pelo WhatsApp.");
+      } else if (resp.status === 422 && r.erros) {
+        const [campo, msg] = Object.entries(r.erros)[0];
+        mostraComp("erro", msg);
+        formComp.elements[campo]?.focus();
+      } else if (resp.status === 429) {
+        mostraComp("erro", "Muitas tentativas seguidas. Tente de novo em 1 hora.");
+      } else {
+        mostraComp("erro", r.erro || "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+      }
+    } catch {
+      mostraComp("erro", "Não conseguimos enviar agora. Tente de novo em alguns minutos.");
+    } finally {
+      botao.disabled = false;
+    }
+  });
 
   if (CONFIG.SALA_ABERTA) {
     document.getElementById("sala-situacao").hidden = true;
