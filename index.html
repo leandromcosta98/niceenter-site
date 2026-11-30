@@ -207,6 +207,17 @@
   .form-compositor { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--linha); }
   [hidden] { display: none !important; }
 
+  /* música: link ou arquivo */
+  fieldset.musica { border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px 14px; margin: 0; display: grid; gap: 10px; min-width: 0; }
+  fieldset.musica legend { font-size: 14px; font-weight: 500; padding: 0 6px; }
+  fieldset.musica legend small { color: var(--creme-2); font-weight: 400; }
+  .musica-opcoes { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .musica-opcoes .check { align-items: center; color: var(--creme); }
+  .musica-opcoes .check input { margin-top: 0; }
+  input[type=file] { padding: 10px; font-size: 15px; }
+  section.escura fieldset.musica { border-color: rgba(253, 249, 248, .2); }
+  section.escura .musica-opcoes .check { color: #FDF9F8; }
+
   /* nice lab (seção escura) */
   section.escura .passo { background: #1B1B1B; border-color: rgba(253, 249, 248, .12); }
   section.escura .passo p { color: #CFC8BF; }
@@ -413,7 +424,15 @@
               <option value="">Não sei ou não tenho</option><option>UBC</option><option>ABRAMUS</option><option>AMAR</option><option>SOCINPRO</option><option>SBACEM</option><option>ASSIM</option><option>Outra</option>
             </select>
           </label>
-          <label>Link de uma composição sua <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+          <fieldset class="musica">
+            <legend>Uma composição sua <small>link ou arquivo</small></legend>
+            <div class="musica-opcoes">
+              <label class="check"><input type="radio" name="_modo" value="link" checked> Tenho link</label>
+              <label class="check"><input type="radio" name="_modo" value="arquivo"> Enviar arquivo</label>
+            </div>
+            <label data-modo="link">Link <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+            <label data-modo="arquivo" hidden>Arquivo <small>MP3 ou M4A, até 15 MB</small><input name="arquivo" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a"></label>
+          </fieldset>
           <label>Conte sobre você <small>opcional</small><textarea name="mensagem" placeholder="Gêneros que compõe, quem já gravou suas músicas, quantas guias tem prontas…"></textarea></label>
           <label class="check"><input type="checkbox" name="lgpd" required> Autorizo a Nice Entertainment a usar estes dados só para avaliar a minha inscrição de compositor e falar comigo sobre ela.</label>
           <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -489,7 +508,15 @@
             </label>
             <label>Data de lançamento <small>opcional</small><input name="lancamento" type="date"></label>
           </div>
-          <label>Link da música <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+          <fieldset class="musica">
+            <legend>Sua música <small>link ou arquivo</small></legend>
+            <div class="musica-opcoes">
+              <label class="check"><input type="radio" name="_modo" value="link" checked> Tenho link</label>
+              <label class="check"><input type="radio" name="_modo" value="arquivo"> Enviar arquivo</label>
+            </div>
+            <label data-modo="link">Link <small>YouTube, Spotify ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+            <label data-modo="arquivo" hidden>Arquivo <small>MP3 ou M4A, até 15 MB</small><input name="arquivo" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a"></label>
+          </fieldset>
           <label>Ideia para o clipe <small>opcional</small><textarea name="mensagem" placeholder="Lugar, clima, história, referência de outro clipe…"></textarea></label>
           <label class="check"><input type="checkbox" name="direitos" required> Sou o artista (ou falo por ele) e a música tem autorização dos donos para virar clipe.</label>
           <label class="check"><input type="checkbox" name="lgpd" required> Autorizo a Nice Entertainment a usar estes dados só para responder este pedido.</label>
@@ -542,7 +569,15 @@
             <label>Cidade e estado<input name="cidade" required placeholder="Goiânia - GO"></label>
           </div>
           <label>Instagram<input name="instagram" placeholder="@seuperfil"></label>
-          <label>Link da música <small>Spotify, YouTube ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+          <fieldset class="musica">
+            <legend>Sua música <small>link ou arquivo</small></legend>
+            <div class="musica-opcoes">
+              <label class="check"><input type="radio" name="_modo" value="link" checked> Tenho link</label>
+              <label class="check"><input type="radio" name="_modo" value="arquivo"> Enviar arquivo</label>
+            </div>
+            <label data-modo="link">Link <small>Spotify, YouTube ou Google Drive</small><input name="link" type="url" required placeholder="https://"></label>
+            <label data-modo="arquivo" hidden>Arquivo <small>MP3 ou M4A, até 15 MB</small><input name="arquivo" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a"></label>
+          </fieldset>
           <div class="linha-2">
             <label>Já está em alguma distribuidora?
               <select name="distribuidora" required>
@@ -624,6 +659,41 @@
   botaoCompositor.addEventListener("click", (e) => { e.preventDefault(); abrirCompositor("suave"); });
   if (location.hash === "#inscricao-compositor") window.addEventListener("load", () => abrirCompositor("direto"));
 
+  // ── Música: link OU arquivo (MP3/M4A até 15 MB) ─────────────────────────
+  const LIMITE_ARQUIVO = 15 * 1024 * 1024;
+  function prepararMusica(f) {
+    const caixa = f.querySelector("fieldset.musica");
+    if (!caixa) return;
+    const aplicar = () => {
+      const modo = f.querySelector('input[name="_modo"]:checked')?.value || "link";
+      for (const rotulo of caixa.querySelectorAll("[data-modo]")) {
+        const ativo = rotulo.dataset.modo === modo;
+        rotulo.hidden = !ativo;
+        const campo = rotulo.querySelector("input");
+        campo.required = ativo;
+        if (!ativo) campo.value = "";
+      }
+    };
+    for (const r of caixa.querySelectorAll('input[name="_modo"]')) r.addEventListener("change", aplicar);
+    f.addEventListener("reset", () => setTimeout(aplicar, 0));
+    aplicar();
+  }
+  /** Monta o corpo: JSON (só link) ou FormData (com arquivo). Devolve { corpo } ou { erro, campo }. */
+  function montarEnvio(f, extras) {
+    const arquivo = f.elements.arquivo?.files?.[0] || null;
+    const dados = {};
+    for (const [k, v] of new FormData(f).entries()) if (typeof v === "string" && k !== "_modo") dados[k] = v;
+    Object.assign(dados, extras || {});
+    if (!arquivo) return { corpo: JSON.stringify(dados), dados };
+    if (arquivo.size > LIMITE_ARQUIVO) return { erro: "Arquivo maior que 15 MB. Mande em MP3 ou use um link.", campo: "arquivo" };
+    if (!/\.(mp3|m4a)$/i.test(arquivo.name)) return { erro: "Mande a música em MP3 ou M4A, ou use um link.", campo: "arquivo" };
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(dados)) if (k !== "link") fd.append(k, v);
+    fd.append("arquivo", arquivo, arquivo.name);
+    return { corpo: fd, dados, comArquivo: true };
+  }
+  for (const f of document.querySelectorAll("form")) prepararMusica(f);
+
   // Formulários que vão para a Mesa Nice (CRM): compositor e pedido de clipe.
   function ligarFormulario(idForm, idAviso, endpoint, textoOk) {
     const f = document.getElementById(idForm);
@@ -637,12 +707,14 @@
         primeiro.focus();
         return;
       }
-      const dados = Object.fromEntries(new FormData(f).entries());
-      if (dados.site) { f.reset(); mostra("ok", "Recebido."); return; }
-      const botao = f.querySelector("button");
+      const envio = montarEnvio(f);
+      if (envio.erro) { mostra("erro", envio.erro); f.elements[envio.campo]?.focus(); return; }
+      if (envio.dados.site) { f.reset(); mostra("ok", "Recebido."); return; }
+      const botao = f.querySelector('button[type="submit"]');
       botao.disabled = true;
+      if (envio.comArquivo) mostra("ok", "Enviando o arquivo… pode levar alguns segundos.");
       try {
-        const resp = await fetch(endpoint, { method: "POST", body: JSON.stringify(dados) });
+        const resp = await fetch(endpoint, { method: "POST", body: envio.corpo });
         const r = await resp.json().catch(() => ({}));
         if (resp.ok && r.ok) {
           f.reset();
@@ -694,16 +766,18 @@
       primeiro.focus();
       return;
     }
-    const dados = Object.fromEntries(new FormData(form).entries());
+    const envio = montarEnvio(form, { enviado_em: new Date().toISOString() });
+    if (envio.erro) { mostra("erro", envio.erro); form.elements[envio.campo]?.focus(); return; }
+    const dados = envio.dados;
     if (dados.site) { form.reset(); mostra("ok", "Inscrição recebida."); return; }
-    dados.enviado_em = new Date().toISOString();
 
     if (CONFIG.ENDPOINT) {
-      const botao = form.querySelector("button");
+      const botao = form.querySelector('button[type="submit"]');
       if (botao) botao.disabled = true;
+      if (envio.comArquivo) mostra("ok", "Enviando o arquivo… pode levar alguns segundos.");
       try {
-        // Corpo em texto simples (JSON): não dispara pré-consulta e o sistema lê do mesmo jeito.
-        const resp = await fetch(CONFIG.ENDPOINT, { method: "POST", body: JSON.stringify(dados) });
+        // JSON em texto simples ou multipart (com arquivo): nenhum dos dois dispara pré-consulta.
+        const resp = await fetch(CONFIG.ENDPOINT, { method: "POST", body: envio.corpo });
         const r = await resp.json().catch(() => ({}));
         if (resp.ok && r.ok) {
           form.reset();
