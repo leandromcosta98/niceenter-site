@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Krona+One&display=swap" rel="stylesheet">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
 <style>
   :root {
     --preto: #FDF9F8;      /* fundo (off-white da logo) */
@@ -230,6 +231,76 @@
   section.escura label small, section.escura .check { color: #CFC8BF; }
   section.escura input, section.escura select, section.escura textarea { background: #111; color: #FDF9F8; border-color: rgba(253, 249, 248, .2); color-scheme: dark; }
   .lab-entrega .cartao h3 { font-size: 19px; }
+  /* ── animações ─────────────────────────────────────────────────────── */
+  /* Quem pede "reduzir movimento" no aparelho vê tudo parado. */
+  h1 em { background: linear-gradient(rgba(234, 163, 12, .28), rgba(234, 163, 12, .28)) no-repeat 0 92% / 100% .22em; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 13px; }
+  .eq i { display: block; width: 3px; height: 100%; border-radius: 2px; background: var(--ouro); transform-origin: bottom; transform: scaleY(.6); }
+  .hero-grade > div { min-width: 0; } /* a faixa que corre não alarga a coluna */
+  .faixa-plataformas { flex-wrap: nowrap; }
+  .faixa-plataformas .rot { flex: none; }
+  .trilho { flex: 1; min-width: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .trilho-int { display: flex; width: max-content; }
+  .trilho .grupo { display: flex; gap: 22px; padding-right: 22px; }
+  @media (max-width: 559px) { .faixa-plataformas { flex-wrap: wrap; } .trilho { flex-basis: 100%; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+    .eq i { animation: eq 1s ease-in-out infinite; }
+    .eq i:nth-child(2) { animation-duration: .8s; animation-delay: -.4s; }
+    .eq i:nth-child(3) { animation-duration: 1.2s; animation-delay: -.2s; }
+    .eq i:nth-child(4) { animation-duration: .9s; animation-delay: -.6s; }
+
+    @keyframes sublinha { to { background-size: 100% .22em; } }
+    h1 em { background-size: 0% .22em; animation: sublinha 1.1s .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+
+    @keyframes entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    .hero .selo-topo, .hero h1, .hero p.sub, .hero .acoes, .hero .faixa-plataformas { animation: entra .8s cubic-bezier(.2, .7, .2, 1) both; }
+    .hero h1 { animation-delay: .1s; }
+    .hero p.sub { animation-delay: .25s; }
+    .hero .acoes { animation-delay: .4s; }
+    .hero .faixa-plataformas { animation-delay: .55s; }
+
+    @keyframes flutua { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(2deg); } }
+    .hero-logo { animation: entra 1s .3s cubic-bezier(.2, .7, .2, 1) both, flutua 7s 1.3s ease-in-out infinite; }
+
+    @keyframes corre { to { transform: translateX(-50%); } }
+    .trilho-int { animation: corre 26s linear infinite; }
+    .trilho:hover .trilho-int { animation-play-state: paused; }
+
+    @keyframes brilho { 0%, 100% { text-shadow: 0 0 0 rgba(234, 163, 12, 0); } 50% { text-shadow: 0 0 28px rgba(234, 163, 12, .45); } }
+    .numero-grande { animation: brilho 3.2s ease-in-out infinite; }
+
+    .anima .revela { opacity: 0; transform: translateY(26px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1), transform .75s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s; }
+    .anima .revela.visivel { opacity: 1; transform: none; }
+    .cartao, .passo, .modo { transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .anima .revela.visivel.cartao:hover, .anima .revela.visivel.passo:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(17, 17, 17, .08); border-color: rgba(234, 163, 12, .45); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .trilho { -webkit-mask-image: none; mask-image: none; }
+    .trilho-int { width: auto; flex-wrap: wrap; }
+    .trilho .grupo { flex-wrap: wrap; gap: 10px 22px; }
+    .trilho .grupo + .grupo { display: none; }
+  }
+  /* topo escuro com vídeo de fundo (gerado no Higgsfield, sem pessoas) */
+  .hero.escuro-video { background: #111; color: #FDF9F8; }
+  .hero-fundo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .hero-video { width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+  .hero-fundo::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(17, 17, 17, .9) 0%, rgba(17, 17, 17, .55) 55%, rgba(17, 17, 17, .3) 100%),
+                linear-gradient(0deg, rgba(17, 17, 17, .75), transparent 45%); }
+  @media (max-width: 899px) { .hero-fundo::after { background: rgba(17, 17, 17, .68); } }
+  .hero.escuro-video .hero-grade { z-index: 1; }
+  .hero.escuro-video p.sub, .hero.escuro-video .faixa-plataformas { color: #CFC8BF; }
+  .hero.escuro-video h1 em { background-image: linear-gradient(rgba(234, 163, 12, .38), rgba(234, 163, 12, .38)); }
+  .hero.escuro-video .btn-linha { color: #FDF9F8; border-color: rgba(253, 249, 248, .35); }
+  .hero.escuro-video .btn-linha:hover { border-color: #FDF9F8; }
+  /* a logo tem fundo transparente e letra preta: o claro vai só até o meio do anel preto (anel entre 95% e 99% do raio) */
+  .hero.escuro-video .hero-logo { background: radial-gradient(circle closest-side, #FDF9F8 96.5%, transparent 97%); filter: drop-shadow(0 0 36px rgba(234, 163, 12, .3)); }
+  .hero.escuro-video + section { border-top: 0; }
 </style>
 </head>
 <body>
@@ -252,10 +323,13 @@
 </header>
 
 <main id="inicio">
-  <div class="hero">
+  <div class="hero escuro-video">
+    <div class="hero-fundo" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="none" poster="hero-poster.jpg"></video>
+    </div>
     <div class="wrap hero-grade">
      <div>
-      <div class="selo-topo">Selo · Editora · Estúdio</div>
+      <div class="selo-topo"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Selo · Editora · Estúdio</div>
       <h1>A casa do artista que está <em>subindo</em>.</h1>
       <p class="sub">A Nice leva sua música para todas as plataformas, registra e cobra os seus direitos e mostra, todo mês, quanto cada música rendeu. Você cuida da música. A gente cuida do resto.</p>
       <div class="acoes">
@@ -264,7 +338,7 @@
       </div>
       <div class="faixa-plataformas" aria-label="Plataformas">
         <span class="rot">Sua música em</span>
-        <span>Spotify</span><span>YouTube</span><span>Deezer</span><span>Apple Music</span><span>Amazon Music</span><span>TikTok</span><span>Instagram</span>
+        <div class="trilho"><div class="trilho-int"><div class="grupo"><span>Spotify</span><span>YouTube</span><span>Deezer</span><span>Apple Music</span><span>Amazon Music</span><span>TikTok</span><span>Instagram</span></div><div class="grupo" aria-hidden="true"><span>Spotify</span><span>YouTube</span><span>Deezer</span><span>Apple Music</span><span>Amazon Music</span><span>TikTok</span><span>Instagram</span></div></div></div>
       </div>
      </div>
      <img class="hero-logo" src="logo-nice-circular.png" alt="Logo da Nice Entertainment" width="640" height="640">
@@ -811,6 +885,39 @@
     }
     mostra("erro", "As inscrições abrem em breve. Volte em alguns dias.");
   });
+</script>
+<script>
+  // Animação ao rolar: cada bloco sobe e aparece quando entra na tela.
+  (() => {
+    if (!document.documentElement.classList.contains("anima")) return;
+    const alvos = document.querySelectorAll("section .kicker, section h2, section .intro, .cartao, .passo, .modo, details, .nota-forte, .titulo-com-selo .pilula");
+    const mostra = (el) => { el.classList.add("visivel"); setTimeout(() => { el.style.transitionDelay = ""; }, 1300); };
+    if (!("IntersectionObserver" in window)) { alvos.forEach((el) => { el.classList.add("revela"); mostra(el); }); return; }
+    const obs = new IntersectionObserver((itens) => {
+      itens.forEach((it) => { if (it.isIntersecting) { mostra(it.target); obs.unobserve(it.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    alvos.forEach((el) => {
+      const irmaos = [...el.parentElement.children].filter((x) => x.matches(".cartao, .passo, .modo, details"));
+      const i = irmaos.indexOf(el);
+      if (i > 0) el.style.transitionDelay = Math.min(i, 4) * 90 + "ms";
+      el.classList.add("revela");
+      obs.observe(el);
+    });
+    // Rede de segurança: nada fica escondido se algo falhar.
+    setTimeout(() => alvos.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) mostra(el); }), 2500);
+  })();
+</script>
+<script>
+  // Vídeo do topo: só carrega se o aparelho não pede menos movimento nem economia de dados; celular recebe a versão leve.
+  (() => {
+    const v = document.querySelector(".hero-video");
+    if (!v) return;
+    const c = navigator.connection || {};
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /2g|3g/.test(c.effectiveType || "")) return;
+    v.muted = true;
+    v.src = innerWidth < 720 ? "hero-loop-leve.mp4" : "hero-loop.mp4";
+    v.play().catch(() => {});
+  })();
 </script>
 </body>
 </html>
