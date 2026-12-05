@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nice Entertainment</title>
-<meta name="description" content="Nice Entertainment: selo, editora, estúdio e sala de audição para artistas que estão subindo. Sua música em todas as plataformas e seus direitos cuidados.">
+<meta name="description" content="Nice Entertainment: selo, editora, estúdio, sala de audição e radar de carreira para artistas que estão subindo. Sua música em todas as plataformas e seus direitos cuidados.">
 <meta property="og:title" content="Nice Entertainment">
-<meta property="og:description" content="Selo, editora, estúdio e sala de audição para artistas que estão subindo.">
+<meta property="og:description" content="Selo, editora, estúdio, sala de audição e radar de carreira para artistas que estão subindo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://niceenter.com.br/">
 <meta name="theme-color" content="#FDF9F8">
@@ -122,6 +122,14 @@
   .cartao ul { margin: 14px 0 0; padding-left: 18px; color: var(--creme-2); }
   .cartao ul li { margin: 4px 0; }
   .cartao .breve { position: absolute; top: 20px; right: 20px; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linha); color: var(--creme-2); }
+  .radar-fontes .rot { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro); margin-bottom: 12px; }
+  .radar-fontes .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radar-fontes .chips span { border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--creme-2); background: var(--preto-3); }
+  .cartao-largo .radar-fontes { margin-top: 22px; }
+  @media (min-width: 760px) {
+    .cartao-largo { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: center; }
+    .cartao-largo .radar-fontes { margin-top: 0; }
+  }
   .icone { width: 44px; height: 44px; border-radius: 12px; background: var(--preto-3); display: grid; place-items: center; margin-bottom: 18px; color: var(--ouro); font-size: 22px; }
 
   /* passos */
@@ -398,6 +406,25 @@
             <li>A Nice negocia e prepara o contrato</li>
           </ul>
           <p style="margin-top:14px"><a href="#sala">Conhecer a Sala de Audição →</a></p>
+        </article>
+        <article class="cartao cartao-largo" id="radar">
+          <div>
+            <div class="icone" aria-hidden="true">◎</div>
+            <span class="tag">Radar Nice</span>
+            <h3>Sua carreira medida todo dia</h3>
+            <p>Para os artistas da Nice: acompanhamos seus números em todas as redes e plataformas e explicamos o que mexeu com eles, seja um show, um lançamento, um post ou uma matéria.</p>
+            <ul>
+              <li>Seguidores, ouvintes, views e buscas, lidos todo dia</li>
+              <li>O que cresceu, o que caiu e o porquê</li>
+              <li>Comparação com artistas do mesmo estilo</li>
+              <li>Números internos do seu YouTube e Instagram só com a sua autorização</li>
+            </ul>
+            <p style="margin-top:14px"><a href="https://app.niceenter.com.br/privacidade">Como cuidamos dos seus dados →</a></p>
+          </div>
+          <div class="radar-fontes">
+            <span class="rot">Lido todo dia</span>
+            <div class="chips"><span>Instagram</span><span>YouTube</span><span>Spotify</span><span>TikTok</span><span>X</span><span>Buscas no Google</span><span>Wikipédia</span></div>
+          </div>
         </article>
       </div>
     </div>
